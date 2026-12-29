@@ -1,0 +1,50 @@
+﻿@model List<Younessidrissiagrnid.Models.Loan>
+@{
+    ViewData["Title"] = "Mes emprunts";
+}
+
+<h2>Mes emprunts</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Livre</th>
+            <th>Date d'emprunt</th>
+            <th>Retour prévu</th>
+            <th>Date de retour</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Book?.Title</td>
+                <td>@loan.BorrowDate.ToString("dd/MM/yyyy")</td>
+                <td>@loan.DueDate.ToString("dd/MM/yyyy")</td>
+                <td>@(loan.ReturnDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                <td>@loan.Status</td>
+                <td>
+                    @if (loan.Status == Younessidrissiagrnid.Models.LoanStatus.EnCours)
+                    {
+                        <form asp-action="Return" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="loanId" value="@loan.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Rendre</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
