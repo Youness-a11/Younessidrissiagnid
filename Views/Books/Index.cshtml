@@ -1,0 +1,45 @@
+﻿@model List<Younessidrissiagrnid.Models.Book>
+@{
+    ViewData["Title"] = "Livres disponibles";
+}
+
+<h2>Livres disponibles</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Catégorie</th>
+            <th>Stock</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author?.Name</td>
+                <td>@book.Category?.Name</td>
+                <td>@book.Stock</td>
+                <td>
+                    <form asp-action="Borrow" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookId" value="@book.Id" />
+                        <button type="submit" class="btn btn-sm btn-primary">Emprunter</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

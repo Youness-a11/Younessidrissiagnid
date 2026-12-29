@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Connexion";
+}
+
+<h2>Connexion</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input name="email" class="form-control" type="email" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mot de passe</label>
+        <input name="password" class="form-control" type="password" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+    <a asp-action="Register" class="btn btn-secondary">Créer un compte</a>
+</form>
