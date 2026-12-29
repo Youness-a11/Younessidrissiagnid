@@ -71,9 +71,14 @@ namespace Younessidrissiagrnid.Controllers
                 return View();
             }
 
-            // Stocker l'identité dans la session
+            // Stockage en session
             HttpContext.Session.SetInt32("MemberId", member.Id);
             HttpContext.Session.SetString("MemberName", member.FullName);
+            HttpContext.Session.SetString("IsAdmin", member.IsAdmin.ToString());
+
+            // Redirection selon le rôle
+            if (member.IsAdmin)
+                return RedirectToAction("Index", "AdminBooks");
 
             return RedirectToAction("Index", "Books");
         }

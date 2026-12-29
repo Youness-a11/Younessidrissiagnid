@@ -49,6 +49,20 @@ using (var scope = app.Services.CreateScope())
         );
         context.SaveChanges();
     }
+    var admin = context.Members.FirstOrDefault(m => m.Email == "admin@bibliotheque.com");
+    if (admin == null)
+    {
+        context.Members.Add(new Member
+        {
+            FullName = "Administrateur",
+            Email = "admin@bibliotheque.com",
+            PasswordHash = Younessidrissiagrnid.Services.PasswordHasher.Hash("admin123"),
+            RegistrationDate = DateTime.Now,
+            IsActive = true,
+            IsAdmin = true
+        });
+        context.SaveChanges();
+    }
 }
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

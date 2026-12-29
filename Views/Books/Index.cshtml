@@ -5,6 +5,14 @@
 
 <h2>Livres disponibles</h2>
 
+<div class="mb-3">
+    <a class="btn btn-outline-primary" asp-controller="MyLoans" asp-action="Index">Mes emprunts</a>
+    @if (Context.Session.GetString("IsAdmin") == "True")
+    {
+        <a class="btn btn-outline-dark" asp-controller="AdminBooks" asp-action="Index">Admin Livres</a>
+    }
+</div>
+
 @if (TempData["Success"] != null)
 {
     <div class="alert alert-success">@TempData["Success"]</div>

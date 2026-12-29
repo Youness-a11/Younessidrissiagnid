@@ -1,0 +1,48 @@
+﻿@model List<Younessidrissiagrnid.Models.Book>
+@{
+    ViewData["Title"] = "Administration des livres";
+}
+
+<h2>Administration des livres</h2>
+
+<div class="mb-3">
+    <a class="btn btn-outline-secondary" asp-controller="Books" asp-action="Index">← Livres disponibles</a>
+    <a class="btn btn-outline-info" asp-controller="MyLoans" asp-action="Index">Mes emprunts</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<a class="btn btn-primary mb-3" asp-action="Create">Ajouter un livre</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Catégorie</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author?.Name</td>
+                <td>@book.Category?.Name</td>
+                <td>@book.Stock</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@book.Id">Modifier</a>
+                    <form asp-action="Delete" asp-route-id="@book.Id" method="post" style="display:inline" onsubmit="return confirm('Supprimer ce livre ?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
